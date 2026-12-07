@@ -7,3 +7,5 @@ data/diva/
 data/_gamla_exporter/
 .Rhistory
 .venv/
+# notes / markdown files stay local
+*.md
