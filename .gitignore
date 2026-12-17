@@ -11,3 +11,4 @@ data/_gamla_exporter/
 *.md
 # ...except result tables produced by the scripts
 !data/results/*.md
+!README.md
