@@ -130,13 +130,14 @@ python3 scripts/show_word.py riksdag måste   # a word in context
 python3 scripts/deletion_test.py          # deletion test for NB/LR (add "bert" for BERT)
 python3 scripts/error_analysis.py         # which texts do the detectors get wrong?
 python3 scripts/fig_pipeline.py && python3 scripts/fig_length_curve.py && python3 scripts/fig_deletion_wide.py
-python3 scripts/report_numbers.py         # every number in the report -> data/results/report_numbers.md
+python3 scripts/report_numbers.py         # the numbers in the report -> data/results/report_numbers.md
 ```
 
 ## Where the results in the report come from
 
-All numbers in the report are collected in [`data/results/report_numbers.md`](data/results/report_numbers.md), which
-`scripts/report_numbers.py` computes from the files below without training anything.
+The results in the text, Table 1, Table 2 and the figures are collected in
+[`data/results/report_numbers.md`](data/results/report_numbers.md), which `scripts/report_numbers.py` computes from the
+files below without training anything. Table 3 is taken directly from `data/results/marker_words.md`.
 
 | In the report | Script | Saved in |
 |---|---|---|
