@@ -10,6 +10,8 @@ Written by scripts/report_numbers.py.
 - Abstracts per research area: {'teknik': 83, 'humaniora och konst': 83, 'naturvetenskap': 83, 'medicin och hälsa': 83, 'samhällsvetenskap': 167, 'okänt': 1}
 - Human abstracts with letters stored as two characters before cleaning: 39
 - The same for generated texts: 1
+- Pilot, riksdag: 20 texts, 0.87 of the requested (human) length
+- Pilot, abstract: 20 texts, 0.84 of the requested (human) length
 
 ## Table 2: full texts, mean over generator pairs (and seeds for KB-BERT on speeches)
 

@@ -71,6 +71,9 @@ out.append(f"- Human abstracts with letters stored as two characters before clea
 raw = [r for g in GENRES for m in GENERATORS for r in read_jsonl(f"data/generated/{g}_{m}.jsonl")]
 split_letters = sum(unicodedata.normalize("NFC", r["raw_output"]) != r["raw_output"] for r in raw)
 out.append(f"- The same for generated texts: {split_letters}")
+for genre in GENRES:      # first test, before the length factor 1.15 was added
+    ratios = [r["n_words_raw"] / r["target_words"] for r in read_jsonl(f"data/generated/pilot/{genre}_gemini.jsonl")]
+    out.append(f"- Pilot, {genre}: {len(ratios)} texts, {np.mean(ratios):.2f} of the requested (human) length")
 
 # ---------- Table 2 ----------
 results = read_csv("classic_results.csv", "bert_results.csv")

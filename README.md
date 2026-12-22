@@ -80,6 +80,8 @@ data/
   human_diva.jsonl          human abstracts (+ _stats.txt)
   splits.json               fixed train/dev/test split per source text
   generated/                AI texts per genre and generator
+    pilot/                  first test with Gemini, which gave too short texts (before the length factor 1.15)
+    sample/                 test of each generator with the length factor
   dataset.jsonl             all texts, cleaned and with split: what the detectors are trained on
   dataset_masked.jsonl      the same, without the Riksdag procedure phrases
   results/                  result tables (CSV) and analyses (MD)
@@ -150,8 +152,8 @@ files below without training anything. Table 3 is taken directly from `data/resu
 | Figure 3, deletion test | `deletion_test.py`, `fig_deletion_wide.py` | `data/results/deletion_results_*.csv`, `figures/deletion_wide.pdf` |
 | Retraining without debate phrases | `mask_phrases.py`, `train_classic.py masked` | `data/results/classic_results_masked.csv` |
 
-The sentence clusters, the error analysis, the taller `figures/deletion.pdf` and `bert_results_v1_oracle_threshold.csv`
-(an early run with another threshold) are extra material that the report does not use.
+The Naive Bayes top lists, the error analysis and the length curve without debate phrases are extra material that the
+report does not use. The sentence clusters were used to choose which debate phrases to remove.
 
 ## Raw data and keys (not in the repository)
 
