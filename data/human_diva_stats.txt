@@ -2,6 +2,7 @@ Wrote data/human_diva.jsonl (500 abstracts) from 1 export file(s)
 Filtering: total=9999, drop_title_keywords=1658, drop_not_swedish=4777, drop_length=271, drop_duplicate_text=3, candidates=3290
 Per year: {2018: 500}
 Per research area: {'samhällsvetenskap': 167, 'teknik': 83, 'humaniora och konst': 83, 'naturvetenskap': 83, 'medicin och hälsa': 83, 'okänt': 1}
+Universities: 24 {'miun': 58, 'mdh': 52, 'ltu': 44, 'hig': 44, 'kau': 41, 'his': 36, 'du': 35, 'hb': 34, 'hh': 31, 'hj': 30, 'hv': 19, 'kmh': 13, 'bth': 12, 'shh': 11, 'lnu': 10, 'sh': 10, 'fhs': 4, 'liu': 4, 'gih': 3, 'esh': 2, 'ths': 2, 'kth': 2, 'uniarts': 2, 'umu': 1}
 Per level: {'Självständigt arbete på grundnivå (kandidatexamen)': 209, 'Självständigt arbete på avancerad nivå (yrkesexamen)': 92, 'Självständigt arbete på grundnivå (yrkesexamen)': 91, 'Självständigt arbete på grundnivå (högskoleexamen)': 46, 'Självständigt arbete på avancerad nivå (magisterexamen)': 40, 'Självständigt arbete på avancerad nivå (masterexamen)': 9, 'Självständigt arbete på grundnivå (konstnärlig kandidatexamen)': 7, 'Studentarbete övrigt': 2, 'Självständigt arbete på grundnivå (kandidatexamen);Självständigt arbete på grundnivå (yrkesexamen)': 2, 'Självständigt arbete på avancerad nivå (magisterexamen);Självständigt arbete på avancerad nivå (magisterexamen)': 1, 'Självständigt arbete på grundnivå (yrkesexamen);Självständigt arbete på grundnivå (kandidatexamen)': 1}
 Words: min 100, median 193, max 397
   OK    HTML tag: 0

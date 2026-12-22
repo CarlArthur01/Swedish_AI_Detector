@@ -123,6 +123,7 @@ def main():
             "ar": int(r["Year"]),
             "titel": title,
             "nyckelord": keywords,
+            "larosate": (re.search(r"nbn:se:([a-z]+)", r.get("NBN") or "") or [None, "okänt"])[1],   # e.g. "liu"
             "omrade": AREAS.get(m.group(1), "okänt") if m else "okänt",
             "kategorier": (r.get("Categories") or "").strip(),
             "niva": (r.get("ThesisLevel") or "").strip(),
@@ -141,6 +142,7 @@ def main():
     sample += [c for c in candidates if c not in sample][:TARGET_N - len(sample)]
     sample.sort(key=lambda c: c["source_id"])
 
+    universities = [c.pop("larosate") for c in sample]             # only for the statistics
     with open(OUT, "w", encoding="utf-8") as f:
         for c in sample:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")
@@ -151,6 +153,7 @@ def main():
              "Filtering: " + ", ".join(f"{k}={v}" for k, v in log.items()),
              f"Per year: {dict(sorted(count(c['ar'] for c in sample).items()))}",
              f"Per research area: {dict(count(c['omrade'] for c in sample).most_common())}",
+             f"Universities: {len(set(universities))} {dict(collections.Counter(universities).most_common())}",
              f"Per level: {dict(count(c['niva'] for c in sample).most_common())}",
              f"Words: min {words[0]}, median {words[len(words) // 2]}, max {words[-1]}"]
     errors = 0

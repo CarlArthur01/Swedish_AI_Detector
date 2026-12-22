@@ -13,7 +13,7 @@ language model they were trained on. This project looks at how they behave on **
 
 ## Key results
 
-- On full-length texts all three text classifiers reach an **AUROC of at least 0.999**, also on generators they
+- On full-length texts all three text classifiers reach a **mean AUROC of at least 0.999**, also on generators they
   never saw.
 - The gap between seen and unseen generators only appears for **short texts**: at 25 words the detectors catch
   82–92 % of a seen generator's texts but only 63–76 % of an unseen one's.
@@ -22,7 +22,7 @@ language model they were trained on. This project looks at how they behave on **
   seed.
 - Word statistics, Integrated Gradients and a deletion test with a frequency-matched control agree: the
   detectors rely on a **small set of lexical markers**, namely formulaic wording, a collective "we" voice and
-  traces of the prompt. Deleting 20 such words lowers BERT's detection rate on short excerpts from 0.93 to 0.30.
+  traces of the prompt. Deleting 20 such words lowers BERT's detection rate on short excerpts of thesis abstracts from 0.92 to 0.30.
 
 ## Data
 
@@ -96,7 +96,7 @@ Run every script from the project folder. You only need to rebuild the data if y
 finished datasets and results are already in the repository.
 
 ```bash
-pip install -r requirements.txt   # plus matplotlib for the figures
+pip install -r requirements.txt
 ```
 
 ### 1. Build the dataset
@@ -129,8 +129,28 @@ python3 scripts/marker_words.py           # marker words -> data/results/marker_
 python3 scripts/show_word.py riksdag måste   # a word in context
 python3 scripts/deletion_test.py          # deletion test for NB/LR (add "bert" for BERT)
 python3 scripts/error_analysis.py         # which texts do the detectors get wrong?
-python3 scripts/fig_pipeline.py && python3 scripts/fig_length_curve.py && python3 scripts/fig_deletion.py
+python3 scripts/fig_pipeline.py && python3 scripts/fig_length_curve.py && python3 scripts/fig_deletion_wide.py
+python3 scripts/report_numbers.py         # every number in the report -> data/results/report_numbers.md
 ```
+
+## Where the results in the report come from
+
+All numbers in the report are collected in [`data/results/report_numbers.md`](data/results/report_numbers.md), which
+`scripts/report_numbers.py` computes from the files below without training anything.
+
+| In the report | Script | Saved in |
+|---|---|---|
+| Figure 1 | `fig_pipeline.py` | `figures/pipeline.pdf` |
+| Table 1, data sizes | `build_human_*.py`, `make_splits.py`, `build_dataset.py` | `data/*_stats.txt` |
+| Table 2, unseen generators and other genre | `train_classic.py`, `train_bert.py` | `data/results/classic_results.csv`, `bert_results.csv` |
+| Figure 2, text length | the same, `fig_length_curve.py` | `data/results/*_length_results.csv`, `figures/length_curve.pdf` |
+| Table 3, marker words | `marker_words.py`, `show_word.py` | `data/results/marker_words.md` |
+| Integrated Gradients | `train_bert.py` | `data/results/bert_attributions.md` |
+| Figure 3, deletion test | `deletion_test.py`, `fig_deletion_wide.py` | `data/results/deletion_results_*.csv`, `figures/deletion_wide.pdf` |
+| Retraining without debate phrases | `mask_phrases.py`, `train_classic.py masked` | `data/results/classic_results_masked.csv` |
+
+The sentence clusters, the error analysis, the taller `figures/deletion.pdf` and `bert_results_v1_oracle_threshold.csv`
+(an early run with another threshold) are extra material that the report does not use.
 
 ## Raw data and keys (not in the repository)
 

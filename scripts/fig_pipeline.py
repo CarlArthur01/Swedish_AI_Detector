@@ -31,7 +31,7 @@ def arrow(x1, y1, x2, y2):
 
 # Row 1: human sources
 box(1, 58, 46, 14, "Riksdag speeches\n2017–2020, 495 texts\n(62 per party)", HUMAN)
-box(53, 58, 46, 14, "DiVA thesis abstracts\n2018, 500 texts\n(28 universities)", HUMAN)
+box(53, 58, 46, 14, "DiVA thesis abstracts\n2018, 500 texts\n(24 universities)", HUMAN)
 
 # Row 2: prompt from metadata
 box(8, 39, 84, 12, "Instruction prompt from metadata\nparty, topic, length | title, keywords, length", NEUTRAL)

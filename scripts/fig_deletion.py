@@ -12,7 +12,7 @@ import numpy as np
 
 CONDITIONS = [("original", "nothing\ndeleted"), ("random", "40 random\nwords"),
               ("label_llm-style", "llm-style\nmarkers"), ("ai_markers", "20 AI\nmarkers")]
-DETECTORS = {"nb": ("NB", "#257de0"), "lr": ("LR", "#f47230"), "bert": ("BERT", "#00b894")}
+DETECTORS = {"nb": ("Naive Bayes", "#257de0"), "lr": ("TF-IDF + LR", "#f47230"), "bert": ("KB-BERT", "#00b894")}
 
 rows = [r for path in ["data/results/deletion_results_classic.csv", "data/results/deletion_results_bert.csv"]
         for r in csv.DictReader(open(path, encoding="utf-8")) if r["length"] == "50"]

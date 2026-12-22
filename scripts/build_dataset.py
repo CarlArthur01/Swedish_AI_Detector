@@ -1,9 +1,11 @@
 """Build data/dataset.jsonl: all human and all AI texts, cleaned in the same way.
 
+Output: data/dataset.jsonl and data/dataset_stats.txt
 Run from the Projekt folder:  python3 scripts/build_dataset.py
 """
 import json, re, unicodedata
 from collections import Counter
+from statistics import median
 
 GENRES = {"riksdag": "data/human_riksdag.jsonl", "abstract": "data/human_diva.jsonl"}
 GENERATORS = ["gemini", "gemma", "mistral"]
@@ -45,7 +47,7 @@ def is_broken(text):
 
 def main():
     splits = json.load(open("data/splits.json", encoding="utf-8"))
-    dataset = []
+    dataset, stats = [], []
     for genre, human_path in GENRES.items():
         # All four versions of each source text: {source_id: {"human": text, "gemini": text, ...}}
         versions = {row["source_id"]: {"human": row["text"]} for row in read_jsonl(human_path)}
@@ -56,7 +58,7 @@ def main():
         # If one version is broken, the whole source text is removed, so all classes keep the same sources
         for source_id, texts in sorted(versions.items()):
             if len(texts) != 4 or any(is_broken(t) for t in texts.values()):
-                print(f"Removed {source_id}: a version is missing or broken")
+                stats.append(f"Removed {source_id}: a version is missing or broken")
                 continue
             for gen, text in texts.items():
                 text = clean(text)
@@ -67,15 +69,21 @@ def main():
     with open("data/dataset.jsonl", "w", encoding="utf-8") as f:
         for row in dataset:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
-    print(f"Wrote data/dataset.jsonl ({len(dataset)} texts)")
+    stats.append(f"Wrote data/dataset.jsonl ({len(dataset)} texts)")
     for genre in GENRES:
-        print(f"  {genre}: {dict(Counter(r['generator'] for r in dataset if r['genre'] == genre))}")
+        rows = [r for r in dataset if r["genre"] == genre]
+        stats.append(f"{genre}: source texts per split {dict(Counter(r['split'] for r in rows if r['generator'] == 'human'))}")
+        for gen in ["human"] + GENERATORS:
+            n = [r["n_words"] for r in rows if r["generator"] == gen]
+            stats.append(f"  {gen:8} {len(n)} texts, words: median {median(n):g}, min {min(n)}, max {max(n)}")
 
     # Check that the cleaning worked
     left = {"line break": "\n", "markdown": "**", "long dash": "—", "curly quote": "”"}
     for name, s in left.items():
         n = sum(s in r["text"] for r in dataset)
-        print(f"  {'OK   ' if n == 0 else 'ERROR'} {name}: {n}")
+        stats.append(f"  {'OK   ' if n == 0 else 'ERROR'} {name}: {n}")
+    open("data/dataset_stats.txt", "w", encoding="utf-8").write("\n".join(stats) + "\n")
+    print("\n".join(stats))
 
 
 if __name__ == "__main__":

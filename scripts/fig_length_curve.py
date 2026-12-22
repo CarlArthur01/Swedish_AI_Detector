@@ -1,5 +1,5 @@
 """Figure 2: share of AI texts caught (TPR at the dev-calibrated threshold) against text length,
-seen vs unseen generator, for NB, LR and BERT. Sized for one column of the ACL template (3.03 in).
+seen vs unseen generator, for Naive Bayes, TF-IDF + LR and KB-BERT. Sized for one column of the ACL template (3.03 in).
 
 Run from the Projekt folder:  python3 scripts/fig_length_curve.py  -> figures/length_curve.pdf (+ .png preview)
 """
@@ -10,7 +10,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 LENGTHS = ["25", "50", "100", "200", "full"]
-DETECTORS = {"nb": ("NB", "#257de0", "o"), "lr": ("LR", "#f47230", "s"), "bert": ("BERT", "#00b894", "^")}
+DETECTORS = {"nb": ("Naive Bayes", "#257de0", "o"), "lr": ("TF-IDF + LR", "#f47230", "s"),
+             "bert": ("KB-BERT", "#00b894", "^")}
 
 
 def read(path):
@@ -60,9 +61,10 @@ handles = [plt.Line2D([], [], color=c, marker=m, markersize=3.5, linewidth=1.2) 
 handles += [plt.Line2D([], [], color="#666666", linestyle="-", marker="o", markersize=3.5, linewidth=1.2),
             plt.Line2D([], [], color="#666666", linestyle="--", marker="o", markerfacecolor="white", markersize=3.5, linewidth=1.2)]
 labels = [n for n, _, _ in DETECTORS.values()] + ["seen generator", "unseen generator"]
-fig.legend(handles, labels, loc="upper center", ncol=5, frameon=False, fontsize=6.5,
+order = [0, 3, 1, 4, 2]     # legend fills columns first: row 1 = detectors, row 2 = seen/unseen
+fig.legend([handles[i] for i in order], [labels[i] for i in order], loc="upper center", ncol=3, frameon=False, fontsize=6.5,
            handlelength=1.8, columnspacing=0.8, handletextpad=0.4, bbox_to_anchor=(0.53, 1.02))
-fig.tight_layout(rect=(0, 0, 1, 0.94), w_pad=0.6)
+fig.tight_layout(rect=(0, 0, 1, 0.88), w_pad=0.6)
 
 Path("figures").mkdir(exist_ok=True)
 fig.savefig("figures/length_curve.pdf", bbox_inches="tight")
